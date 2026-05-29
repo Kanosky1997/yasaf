@@ -12,6 +12,7 @@ from yasaf.market_data import fetch_ohlcv
 from yasaf.models import Candle, MarketTick, Order, Side, Signal
 from yasaf.risk import RiskLimits, RiskManager
 from yasaf.strategy import EmaRsiStrategy
+from yasaf.strategy_ml import MLAdaptiveStrategy
 
 
 def _make_agent(
@@ -24,18 +25,31 @@ def _make_agent(
     starting_cash: float,
     rsi_buy_max: float = 70.0,
     rsi_sell_min: float = 30.0,
+    use_ml_strategy: bool = False,
     broker: PaperBroker | None = None,
     max_position_override: float | None = None,
 ) -> TradingAgent:
     position_fraction = max_position_override if max_position_override is not None else max_position_fraction
-    return TradingAgent(
-        strategy=EmaRsiStrategy(
+    
+    if use_ml_strategy:
+        strategy = MLAdaptiveStrategy(
             fast_ema=fast_ema,
             slow_ema=slow_ema,
             rsi_period=rsi_period,
             rsi_buy_max=rsi_buy_max,
             rsi_sell_min=rsi_sell_min,
-        ),
+        )
+    else:
+        strategy = EmaRsiStrategy(
+            fast_ema=fast_ema,
+            slow_ema=slow_ema,
+            rsi_period=rsi_period,
+            rsi_buy_max=rsi_buy_max,
+            rsi_sell_min=rsi_sell_min,
+        )
+    
+    return TradingAgent(
+        strategy=strategy,
         risk_manager=RiskManager(
             RiskLimits(
                 max_position_fraction=position_fraction,
@@ -343,10 +357,11 @@ def main() -> None:
         fast_ema = st.number_input("Fast EMA", 2, 100, 12)
         slow_ema = st.number_input("Slow EMA", 3, 300, 26)
         rsi_period = st.number_input("RSI period", 2, 100, 14)
+        use_ml_strategy = st.toggle("ML Adaptive Strategy", value=True)
         test_mode = st.toggle("Aggressive paper test mode", value=False)
 
         st.subheader("Risk")
-        starting_cash = st.number_input("Starting cash", 1_000.0, 10_000_000.0, 100_000.0, step=1_000.0)
+        starting_cash = st.number_input("Starting cash", 500.0, 10_000_000.0, 500.0, step=100.0)
         take_profit_pct = st.number_input("Take Profit (%)", 0.1, 100.0, 3.0, step=0.1)
         stop_loss_pct = st.number_input("Stop Loss (%)", 0.1, 100.0, 1.5, step=0.1)
         live_interval_seconds = st.number_input("Live loop interval (sec)", 5, 3600, 30, step=5)
@@ -367,6 +382,7 @@ def main() -> None:
         "starting_cash": float(starting_cash),
         "rsi_buy_max": 101.0 if test_mode else 70.0,
         "rsi_sell_min": 99.0 if test_mode else 30.0,
+        "use_ml_strategy": use_ml_strategy,
     }
     exit_settings = {
         "take_profit_pct": float(take_profit_pct),

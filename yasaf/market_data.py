@@ -17,9 +17,11 @@ def fetch_ohlcv(
     except ImportError as exc:
         raise RuntimeError("CCXT is not installed. Run: python -m pip install -e .") from exc
 
+    exchange_id = exchange_id.lower()
     exchange_cls = getattr(ccxt, exchange_id, None)
     if exchange_cls is None:
-        raise ValueError(f"Unknown CCXT exchange: {exchange_id}")
+        valid = sorted([x for x in dir(ccxt) if not x.startswith('_')][:10])
+        raise ValueError(f"Unknown CCXT exchange: {exchange_id}. Try: {', '.join(valid)}")
 
     exchange = exchange_cls({"enableRateLimit": True})
     rows = exchange.fetch_ohlcv(symbol, timeframe=timeframe, since=since, limit=limit)
