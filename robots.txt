@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanosky1997.github.io/yasaf/sitemap.xml
