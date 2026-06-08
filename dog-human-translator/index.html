@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caniscope - Traducteur chien humain</title>
+    <meta
+      name="description"
+      content="Caniscope interprète les signaux du chien en langage humain à partir de sa vocalisation, sa queue, ses oreilles, sa posture et son contexte."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Caniscope" />
+    <meta name="theme-color" content="#263936" />
+    <link rel="canonical" href="https://kanosky1997.github.io/yasaf/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Caniscope" />
+    <meta property="og:title" content="Caniscope - Traducteur chien humain" />
+    <meta
+      property="og:description"
+      content="Une application web qui transforme les signaux observables du chien en interprétation claire pour les humains."
+    />
+    <meta property="og:url" content="https://kanosky1997.github.io/yasaf/" />
+    <meta property="og:image" content="https://kanosky1997.github.io/yasaf/assets/caniscope-dog.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Caniscope - Traducteur chien humain" />
+    <meta
+      name="twitter:description"
+      content="Interprète les signaux de ton chien en langage humain, sans compte et sans API."
+    />
+    <meta name="twitter:image" content="https://kanosky1997.github.io/yasaf/assets/caniscope-dog.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Caniscope",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "url": "https://kanosky1997.github.io/yasaf/",
+        "description": "Caniscope interprète les signaux observables du chien en langage humain à partir de sa vocalisation, sa queue, ses oreilles, sa posture et son contexte.",
+        "inLanguage": "fr-FR",
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Caniscope">
+        <aside class="brand-panel">
+          <div class="brand-copy">
+            <p class="eyebrow">Caniscope</p>
+            <h1>Le chien dit quelque chose.</h1>
+            <p class="lead">Choisis les signaux observés, puis lis une interprétation en langage humain.</p>
+          </div>
+          <img class="dog-portrait" src="assets/caniscope-dog.png" alt="Chien attentif avec ondes de communication" />
+        </aside>
+
+        <section class="tool-panel">
+          <form id="translatorForm" class="signal-form">
+            <div class="form-grid">
+              <label>
+                Vocalisation
+                <select id="sound" name="sound">
+                  <option value="bark">Aboiements</option>
+                  <option value="whine">Gémissements</option>
+                  <option value="growl">Grognement</option>
+                  <option value="howl">Hurlement</option>
+                  <option value="pant">Halètement</option>
+                  <option value="quiet">Silence inhabituel</option>
+                </select>
+              </label>
+
+              <label>
+                Queue
+                <select id="tail" name="tail">
+                  <option value="loose">Souple, mouvement ample</option>
+                  <option value="high-fast">Haute, rapide</option>
+                  <option value="low">Basse</option>
+                  <option value="tucked">Rentrée</option>
+                  <option value="stiff">Raide</option>
+                </select>
+              </label>
+
+              <label>
+                Oreilles
+                <select id="ears" name="ears">
+                  <option value="forward">Vers l'avant</option>
+                  <option value="relaxed">Relâchées</option>
+                  <option value="back">En arrière</option>
+                  <option value="flat">Plaquées</option>
+                </select>
+              </label>
+
+              <label>
+                Corps
+                <select id="body" name="body">
+                  <option value="play-bow">Avant du corps abaissé</option>
+                  <option value="relaxed">Détendu</option>
+                  <option value="tense">Tendu</option>
+                  <option value="crouched">Recroquevillé</option>
+                  <option value="leaning">Se penche vers l'avant</option>
+                  <option value="pacing">Tourne en rond</option>
+                </select>
+              </label>
+
+              <label>
+                Contexte
+                <select id="context" name="context">
+                  <option value="arrival">Quelqu'un arrive</option>
+                  <option value="alone">Reste seul</option>
+                  <option value="play">Moment de jeu</option>
+                  <option value="food">Repas ou friandise</option>
+                  <option value="walk">Avant la promenade</option>
+                  <option value="stranger">Personne inconnue</option>
+                  <option value="pain">Possible inconfort physique</option>
+                  <option value="unknown">Contexte flou</option>
+                </select>
+              </label>
+
+              <fieldset class="intensity-control">
+                <legend>Intensité</legend>
+                <input id="intensity" name="intensity" type="range" min="1" max="5" value="3" />
+                <output id="intensityValue" for="intensity">3</output>
+              </fieldset>
+            </div>
+
+            <div class="quick-flags" aria-label="Signaux rapides">
+              <label><input type="checkbox" name="flag" value="lip-licking" /> Se lèche les babines</label>
+              <label><input type="checkbox" name="flag" value="yawning" /> Bâille</label>
+              <label><input type="checkbox" name="flag" value="avoids-eye" /> Évite le regard</label>
+              <label><input type="checkbox" name="flag" value="jumping" /> Saute</label>
+              <label><input type="checkbox" name="flag" value="freezing" /> Se fige</label>
+            </div>
+          </form>
+
+          <section class="result-panel" aria-live="polite">
+            <div class="result-header">
+              <p class="eyebrow">Interprétation</p>
+              <div class="confidence">
+                <span id="confidenceText">Confiance 78%</span>
+                <span id="confidenceBar"><span></span></span>
+              </div>
+            </div>
+            <blockquote id="humanSentence">“Je suis excité et je veux participer.”</blockquote>
+            <div class="insight-grid">
+              <div>
+                <span>Émotion probable</span>
+                <strong id="emotion">Joie alerte</strong>
+              </div>
+              <div>
+                <span>Besoin probable</span>
+                <strong id="need">Interaction claire</strong>
+              </div>
+              <div>
+                <span>Réponse humaine</span>
+                <strong id="action">Canalise avec une consigne simple.</strong>
+              </div>
+            </div>
+            <p id="notes" class="notes">Observe aussi la souplesse du corps : un chien détendu récupère vite après l'excitation.</p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
